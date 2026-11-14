@@ -8,7 +8,8 @@
 
 #include "SDL_windows.h"
 
-/* Intrinsics that MSVC 4.0 doesn't have */
+/* Intrinsics that MSVC 4.0 doesn't have (later compilers have them built in) */
+#if defined(_MSC_VER) && (_MSC_VER < 1400)
 void _mm_pause(void)
 {
 }
@@ -28,6 +29,7 @@ unsigned char _BitScanReverse(unsigned long *idx, unsigned long mask)
     *idx = 0;
     return 1;
 }
+#endif
 
 LONG __cdecl SDL_NT4_InterlockedCompareExchange(LONG volatile *dest, LONG exchange, LONG comperand)
 {
