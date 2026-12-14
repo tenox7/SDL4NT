@@ -23,11 +23,20 @@ typedef unsigned __int32 uint32_t;
 typedef signed __int64 int64_t;
 typedef unsigned __int64 uint64_t;
 #ifndef _UINTPTR_T_DEFINED
+#ifdef _WIN64
+typedef unsigned __int64 uintptr_t;
+#else
 typedef unsigned int uintptr_t;
+#endif
 #define _UINTPTR_T_DEFINED
 #endif
 
+/* 64-bit with the headers of Windows XP for a 64-bit CPU (XP on ARM64, PiXPSP1) */
+#ifdef _WIN64
+#define SIZEOF_VOIDP 8
+#else
 #define SIZEOF_VOIDP 4
+#endif
 
 /* Use C runtime */
 #define HAVE_LIBC 1

@@ -111,13 +111,13 @@ typedef unsigned __int64 UINT64;
 #ifndef INT64
 typedef __int64 INT64;
 #endif
-#ifndef SIZE_T
+#if !defined(SIZE_T) && !defined(_BASETSD_H_)
 typedef unsigned long SIZE_T;
 #endif
-#ifndef ULONG_PTR
+#if !defined(ULONG_PTR) && !defined(_BASETSD_H_)
 typedef unsigned long ULONG_PTR;
 #endif
-#ifndef LONG_PTR
+#if !defined(LONG_PTR) && !defined(_BASETSD_H_)
 typedef long LONG_PTR;
 #endif
 #ifndef ERROR_TIMEOUT
@@ -192,7 +192,7 @@ typedef long LONG_PTR;
 #ifndef UNICODE_NOCHAR
 #define UNICODE_NOCHAR 0xFFFF
 #endif
-#ifndef UINT_PTR
+#if !defined(UINT_PTR) && !defined(_BASETSD_H_)
 typedef unsigned long UINT_PTR;
 typedef unsigned long DWORD_PTR;
 typedef long INT_PTR;
@@ -231,8 +231,12 @@ typedef struct {
 #define FLASHW_TIMERNOFG 0x0000000C
 #endif
 /* Redirect missing NT4 APIs to our stubs (macros only, decls below) */
+/* (not on 64-bit Windows, which is XP or later: its own are there, and the stub of InterlockedCompareExchange
+   is not atomic, which a computer of several processors needs) */
+#ifndef _WIN64
 #define TryEnterCriticalSection SDL_NT4_TryEnterCriticalSection
 #define InterlockedCompareExchange SDL_NT4_InterlockedCompareExchange
+#endif
 #define TrackMouseEvent SDL_NT4_TrackMouseEvent
 #define ChangeDisplaySettingsExW SDL_NT4_ChangeDisplaySettingsExW
 #define CoInitializeEx SDL_NT4_CoInitializeEx

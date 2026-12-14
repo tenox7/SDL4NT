@@ -179,6 +179,7 @@ int GET_Y_LPARAM(LPARAM lp) { return (int)(short)HIWORD(lp); }
 #endif
 
 /* GetWindowLongPtr - on 32-bit, maps to GetWindowLong */
+#ifndef _WIN64
 LONG GetWindowLongPtr(HWND hWnd, int nIndex)
 {
     return GetWindowLongW(hWnd, nIndex);
@@ -188,6 +189,7 @@ LONG SetWindowLongPtr(HWND hWnd, int nIndex, LONG dwNewLong)
 {
     return SetWindowLongW(hWnd, nIndex, dwNewLong);
 }
+#endif
 
 /* IID_IUnknown - {00000000-0000-0000-C000-000000000046} */
 static const IID local_IID_IUnknown = {0x00000000, 0x0000, 0x0000, {0xC0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x46}};
