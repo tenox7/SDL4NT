@@ -111,13 +111,13 @@ typedef unsigned __int64 UINT64;
 #ifndef INT64
 typedef __int64 INT64;
 #endif
-#ifndef SIZE_T
+#if !defined(SIZE_T) && !defined(_BASETSD_H_)
 typedef unsigned long SIZE_T;
 #endif
-#ifndef ULONG_PTR
+#if !defined(ULONG_PTR) && !defined(_BASETSD_H_)
 typedef unsigned long ULONG_PTR;
 #endif
-#ifndef LONG_PTR
+#if !defined(LONG_PTR) && !defined(_BASETSD_H_)
 typedef long LONG_PTR;
 #endif
 #ifndef ERROR_TIMEOUT
@@ -192,7 +192,7 @@ typedef long LONG_PTR;
 #ifndef UNICODE_NOCHAR
 #define UNICODE_NOCHAR 0xFFFF
 #endif
-#ifndef UINT_PTR
+#if !defined(UINT_PTR) && !defined(_BASETSD_H_)
 typedef unsigned long UINT_PTR;
 typedef unsigned long DWORD_PTR;
 typedef long INT_PTR;
