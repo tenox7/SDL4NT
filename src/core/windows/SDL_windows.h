@@ -231,8 +231,12 @@ typedef struct {
 #define FLASHW_TIMERNOFG 0x0000000C
 #endif
 /* Redirect missing NT4 APIs to our stubs (macros only, decls below) */
+/* (not on 64-bit Windows, which is XP or later: its own are there, and the stub of InterlockedCompareExchange
+   is not atomic, which a computer of several processors needs) */
+#ifndef _WIN64
 #define TryEnterCriticalSection SDL_NT4_TryEnterCriticalSection
 #define InterlockedCompareExchange SDL_NT4_InterlockedCompareExchange
+#endif
 #define TrackMouseEvent SDL_NT4_TrackMouseEvent
 #define ChangeDisplaySettingsExW SDL_NT4_ChangeDisplaySettingsExW
 #define CoInitializeEx SDL_NT4_CoInitializeEx
